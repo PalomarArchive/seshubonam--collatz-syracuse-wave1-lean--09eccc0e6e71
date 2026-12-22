@@ -1,6 +1,6 @@
 module
 
-public section
+@[expose] public section
 
 /-!
 # Unshifted Syracuse--Wave-1 Rotating Cuts and Row 7 Collatz Cycle Bounds

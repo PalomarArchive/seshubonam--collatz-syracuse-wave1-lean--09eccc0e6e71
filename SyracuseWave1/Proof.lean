@@ -1,6 +1,6 @@
 module
 
-public section
+@[expose] public section
 
 /-
   Syracuse-Wave-1 (alpha = 0) Variable-Step Rotating-Cut Theorem
