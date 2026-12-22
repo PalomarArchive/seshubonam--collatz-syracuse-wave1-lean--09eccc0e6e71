@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Collatz.SyracuseWave1.universal_qx_absorber",
+    "Collatz.SyracuseWave1.wave1_cutoff_ratio_54",
+    "Collatz.SyracuseWave1.var_cycle_bounds",
+    "Collatz.SyracuseWave1.tests_imply_VarGrid",
+    "Collatz.SyracuseWave1.certified_sweep_no_short_cycle",
+    "Collatz.SyracuseWave1.row7_cycle_bounds"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

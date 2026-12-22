@@ -1,0 +1,13 @@
+name = "SyracuseWave1"
+version = "1.0.0"
+defaultTargets = ["SyracuseWave1", "Challenge", "Solution"]
+
+[[lean_lib]]
+name = "SyracuseWave1"
+globs = ["SyracuseWave1.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

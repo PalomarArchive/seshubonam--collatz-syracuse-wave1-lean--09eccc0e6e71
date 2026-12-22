@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unshifted Syracuse-Wave-1 rotating cuts and Row 7 Collatz cycle bounds"
+  description: >-
+    Zero-Mathlib (Init-only) Lean 4 formalization of the unshifted (alpha = 0)
+    Syracuse-Wave-1 variable-step rotating-cut method for nontrivial positive
+    3x+1 (Collatz) cycles. Let T be the shortcut Collatz map, iter T s x its
+    s-fold iterate, and count s x the number of odd steps among the first s
+    steps. Replacing the shifted 4x+1 one-step barrier (C_eff = 4.0) with an
+    unshifted barrier U * x <= 3^k * b j and variable-step Syracuse-Wave-1
+    transitions (s in {1..6}) eliminates all even crossings and sharpens the
+    high-lift cutoff ratio to C_eff = 27/5 = 5.4 (proved in
+    wave1_cutoff_ratio_54). The soundness glue theorem tests_imply_VarGrid
+    deduces the abstract variable-step grid VarGrid from finite piece tests
+    (Tests 1 and 2); var_cycle_bounds and certified_sweep_no_short_cycle
+    combine VarGrid with a Farey determinant q * H = h * P + 1 and upper
+    bracket count n x * P < n * H to prove q <= n and h <= count n x; and
+    row7_cycle_bounds instantiates the theorem at the 26th continued-fraction
+    convergent of ln 2 / ln 3 (q = 8,573,543,875,303 shortcut steps,
+    h = 5,409,303,924,479 odd terms, 13,982,847,799,782 ordinary steps). Also
+    includes universal_qx_absorber for odd-odd shortcut maps Tqr qm rm. The
+    finite Row 7 sweep (10.708T crossings, cross-checked on 9 chunks in
+    independent pure C/GMP), Barina's convergence verification below 2^71, and
+    the logarithm bound enter as explicit hypotheses and are verified outside
+    Lean in the accompanying Zenodo archive and repository.
+  authors:
+    - "Seshagiri Rao Bonam"
+  responsible_maintainers:
+    - "Seshagiri Rao Bonam"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.DS"
+  msc2020:
+    - "11B83"
+    - "11Y16"
+    - "11J86"
+    - "37P99"
+    - "68V20"
+
+sources:
+  - title: "Improved Cycle Length, m-Cycle, and Predecessor Density Bounds for the 3x+1 Problem"
+    authors:
+      - "Seshagiri Rao Bonam"
+    id: "https://doi.org/10.5281/zenodo.25542528"
+    type: "paper"
+    location: "Theorem 1, Section 2 (Unshifted Syracuse-Wave-1 Rotating Cuts and Row 7)"
+    relationship: "formalizes"
+    note: >-
+      Unrefereed Zenodo preprint (v1.0.0, Dec 22, 2026) and companion code
+      repository https://github.com/seshubonam/collatz-cycle-and-density-records.
+      This repository ports artifacts/lean/SyracuseWave1RotatingCut.lean from
+      Lean v4.16.0 to Lean v4.37.1 with the module system, separates Challenge
+      and Solution surfaces for Comparator, and adds the explicit Row 7
+      instantiation theorem row7_cycle_bounds.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "A rotating-cut method and a new lower bound for the length of Collatz cycles"
+    authors:
+      - "P. Levchenko"
+    id: "https://doi.org/10.5281/zenodo.25468478"
+    type: "paper"
+    location: "Theorem 1 and Section 3"
+    relationship: "background"
+    note: >-
+      Introduces the shifted one-step rotating-cut method reaching Row 2
+      (4.249T ordinary steps at D = 2^71). The present work introduces an
+      unshifted (alpha = 0) variable-step Syracuse-Wave-1 barrier (C_eff = 27/5)
+      that eliminates even crossings and reaches Row 7 (13.983T ordinary steps).
+    author_endorsement: "not-contacted"
+  - title: "Improved verification limit for the convergence of the Collatz conjecture"
+    authors:
+      - "David Barina"
+    id: "https://doi.org/10.1007/s11227-025-07337-0"
+    type: "article"
+    location: "Section 6"
+    relationship: "background"
+    note: >-
+      Establishes convergence below D = 2^71; used externally by the paper to
+      supply the floor hypothesis ha, not formalized inside Lean.
+    author_endorsement: "not-contacted"
+  - title: "There are no Collatz m-cycles with m <= 91"
+    authors:
+      - "Christian Hercher"
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html"
+    type: "article"
+    location: "Journal of Integer Sequences 26 (2023), Article 23.3.5"
+    relationship: "background"
+    note: >-
+      Previous published lower bound for nontrivial Collatz cycle lengths.
+    author_endorsement: "not-contacted"
+  - title: "The 3x+1 problem: new lower bounds on nontrivial cycle lengths"
+    authors:
+      - "Shalom Eliahou"
+    id: "https://doi.org/10.1016/0012-365X(93)90052-U"
+    type: "article"
+    location: "Discrete Mathematics 118 (1993), 45-56"
+    relationship: "background"
+    note: >-
+      Classical Diophantine lower-bound framework for Collatz cycle lengths.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/seshubonam/collatz-cycle-and-density-records/blob/v1.0.0/artifacts/lean/SyracuseWave1RotatingCut.lean"
+    relationship: "builds-on"
+    note: >-
+      Original single-file Lean v4.16.0 Init-only formalization archived in
+      Zenodo v1.0.0; ported here to Lean v4.37.1 module system with
+      Challenge/Solution split and row7_cycle_bounds.
+  - id: "https://github.com/pml777/collatz-cycle-bound-lean"
+    relationship: "independent"
+    note: >-
+      Levchenko's Palomar submission (PALOMAR-2026-12-21-000057) formalizing the
+      shifted one-step rotating-cut method for Row 2 using Mathlib.
+
+status:
+  scope: >-
+    All six declarations advertised in Challenge.lean are proved in
+    SyracuseWave1/Proof.lean (re-exported by Solution.lean) using Lean Init
+    only, with zero Mathlib imports, zero sorry, zero admit, zero native_decide,
+    and standard axioms only. Finite piece tests (Tests 1 and 2 for Row 7),
+    Barina's 2^71 convergence floor, and the logarithm inequality
+    count n x * 1193652440098 < n * 753110839881 enter explicitly as hypotheses
+    and are verified outside Lean in the companion Zenodo bundle and repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Collatz.SyracuseWave1.universal_qx_absorber"
+      file: "SyracuseWave1/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.SyracuseWave1.wave1_cutoff_ratio_54"
+      file: "SyracuseWave1/Proof.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.SyracuseWave1.var_cycle_bounds"
+      file: "SyracuseWave1/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.SyracuseWave1.tests_imply_VarGrid"
+      file: "SyracuseWave1/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.SyracuseWave1.certified_sweep_no_short_cycle"
+      file: "SyracuseWave1/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.SyracuseWave1.row7_cycle_bounds"
+      file: "SyracuseWave1/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Author directed problem selection, mathematical architecture, verification criteria, and final audit."
+      prompting_notes: "Author directed the Syracuse-Wave-1 generalization and explicit trust-boundary design."
+    - method: "agent"
+      models: []
+      framework: "Antigravity"
+      tool_setup: >-
+        AI coding agents drafted and iteratively proved the Init-only Lean
+        v4.16.0 formalization and ported it to Lean v4.37.1 with module headers,
+        Challenge/Solution separation, and local lake build + lake comparator
+        verification.
+      prompting_notes: "Iterative proof synthesis and verification against Lean kernel and Comparator."
+  spend_usd: "subscription-based usage"
+  notes: >-
+    Human-directed research with AI-assisted Lean formalization and independent
+    external C/GMP verification of the Row 7 sweep.
+
+fidelity:
+  divergences: >-
+    Theorem 1 of the paper concludes unconditionally (given Barina 2025) that
+    every nontrivial positive cycle has >= 8,573,543,875,303 shortcut,
+    >= 5,409,303,924,479 odd, and >= 13,982,847,799,782 ordinary steps. In
+    row7_cycle_bounds, the finite piece tests (Tests 1 and 2 on the Row 7 cuts),
+    the floor hypothesis D <= iter T t x (from Barina 2025 at D = 2^71), and the
+    logarithmic upper bracket count n x * 1193652440098 < n * 753110839881
+    appear explicitly as hypotheses; the finite sweep and 200-digit / C-GMP
+    audits sit outside Lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Seshagiri Rao Bonam"
+  notes: >-
+    Compiled cleanly with Lean v4.37.1 and checked locally with lake comparator
+    and bundled independent kernels. Not yet peer-reviewed by an external human
+    referee.
+
+alignment:
+  namespace: "Collatz.SyracuseWave1"
+  statements:
+    - source: "Section 2.1, Universal (qx+r) affine absorber"
+      lean: "Collatz.SyracuseWave1.universal_qx_absorber"
+      module: "SyracuseWave1.Proof"
+      status: "proved"
+      note: "Exact algebraic identity for odd q_m, odd r_m."
+    - source: "Section 2.1, Sharp Wave-1 cutoff C_eff = 27/5"
+      lean: "Collatz.SyracuseWave1.wave1_cutoff_ratio_54"
+      module: "SyracuseWave1.Proof"
+      status: "proved"
+      note: "Verified by decide across all Wave-1 branches r = 1..6."
+    - source: "Section 2.2, Variable-step rotating-cut cycle bound"
+      lean: "Collatz.SyracuseWave1.var_cycle_bounds"
+      module: "SyracuseWave1.Proof"
+      status: "proved"
+      note: "Combines finite-orbit pigeonhole slope induction with Farey determinant."
+    - source: "Section 2.2, Soundness glue (Tests 1 and 2 => VarGrid)"
+      lean: "Collatz.SyracuseWave1.tests_imply_VarGrid"
+      module: "SyracuseWave1.Proof"
+      status: "proved"
+      note: "Full integer soundness proof with zero even crossings."
+    - source: "Theorem 1 (general form)"
+      lean: "Collatz.SyracuseWave1.certified_sweep_no_short_cycle"
+      module: "SyracuseWave1.Proof"
+      status: "proved"
+      note: "End-to-end deduction from explicit Test 1 and Test 2 hypotheses."
+    - source: "Theorem 1 (Row 7 record instantiation: 13,982,847,799,782 ordinary steps)"
+      lean: "Collatz.SyracuseWave1.row7_cycle_bounds"
+      module: "SyracuseWave1.Proof"
+      status: "proved"
+      note: "Specializes certified_sweep_no_short_cycle using the machine-checked Row 7 Farey determinant."
+
+acknowledgements: >-
+  Builds on the rotating-cut barrier framework of P. Levchenko (Dec 2026),
+  Barina's (2025) 2^71 convergence verification, and classical cycle-bound
+  results of Eliahou (1993) and Hercher (2023).
