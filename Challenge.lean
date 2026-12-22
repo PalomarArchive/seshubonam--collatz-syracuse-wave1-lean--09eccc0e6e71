@@ -140,13 +140,12 @@ theorem tests_imply_VarGrid
     (hunit : ∀ j < q, Mden * m_unit ≤ dmar * b j)
     (hcut : 5 * U ≤ 27 * 3 ^ K * m_unit)
     (htest2 : ∀ j < q, ∀ k < K,
-      let x := 3 ^ k * b j / U
-      let z := 3 ^ k * b j % U
-      let (s, _, e_num, e_den) := sw1Branch x
-      x % 2 = 1 →
-      3 * (z + 3 ^ k * m_local j) < U →
-      e_den * (z + 3 ^ k * (s * m_unit)) < e_num * U →
-      ∃ t ≤ L, iter T t x < D) :
+      (3 ^ k * b j / U) % 2 = 1 →
+      3 * (3 ^ k * b j % U + 3 ^ k * m_local j) < U →
+      (sw1Branch (3 ^ k * b j / U)).2.2.2 *
+          (3 ^ k * b j % U + 3 ^ k * ((sw1Branch (3 ^ k * b j / U)).1 * m_unit)) <
+        (sw1Branch (3 ^ k * b j / U)).2.2.1 * U →
+      ∃ t ≤ L, iter T t (3 ^ k * b j / U) < D) :
     VarGrid q h D U L 6 b := by
   sorry
 
@@ -162,13 +161,12 @@ theorem certified_sweep_no_short_cycle
     (hunit : ∀ j < q, Mden * m_unit ≤ dmar * b j)
     (hcut : 5 * U ≤ 27 * 3 ^ K * m_unit)
     (htest2 : ∀ j < q, ∀ k < K,
-      let x0 := 3 ^ k * b j / U
-      let z := 3 ^ k * b j % U
-      let (s, _, e_num, e_den) := sw1Branch x0
-      x0 % 2 = 1 →
-      3 * (z + 3 ^ k * m_local j) < U →
-      e_den * (z + 3 ^ k * (s * m_unit)) < e_num * U →
-      ∃ t ≤ L, iter T t x0 < D)
+      (3 ^ k * b j / U) % 2 = 1 →
+      3 * (3 ^ k * b j % U + 3 ^ k * m_local j) < U →
+      (sw1Branch (3 ^ k * b j / U)).2.2.2 *
+          (3 ^ k * b j % U + 3 ^ k * ((sw1Branch (3 ^ k * b j / U)).1 * m_unit)) <
+        (sw1Branch (3 ^ k * b j / U)).2.2.1 * U →
+      ∃ t ≤ L, iter T t (3 ^ k * b j / U) < D)
     (det : q * H = h * P + 1) (hn : 0 < n)
     (ha : ∀ t, D ≤ iter T t x) (hloop : iter T n x = x)
     (high : count n x * P < n * H) :
@@ -192,13 +190,12 @@ theorem row7_cycle_bounds
     (hunit : ∀ j < 8573543875303, Mden * m_unit ≤ dmar * b j)
     (hcut : 5 * U ≤ 27 * 3 ^ K * m_unit)
     (htest2 : ∀ j < 8573543875303, ∀ k < K,
-      let x0 := 3 ^ k * b j / U
-      let z := 3 ^ k * b j % U
-      let (s, _, e_num, e_den) := sw1Branch x0
-      x0 % 2 = 1 →
-      3 * (z + 3 ^ k * m_local j) < U →
-      e_den * (z + 3 ^ k * (s * m_unit)) < e_num * U →
-      ∃ t ≤ L, iter T t x0 < D)
+      (3 ^ k * b j / U) % 2 = 1 →
+      3 * (3 ^ k * b j % U + 3 ^ k * m_local j) < U →
+      (sw1Branch (3 ^ k * b j / U)).2.2.2 *
+          (3 ^ k * b j % U + 3 ^ k * ((sw1Branch (3 ^ k * b j / U)).1 * m_unit)) <
+        (sw1Branch (3 ^ k * b j / U)).2.2.1 * U →
+      ∃ t ≤ L, iter T t (3 ^ k * b j / U) < D)
     (hn : 0 < n) (ha : ∀ t, D ≤ iter T t x) (hloop : iter T n x = x)
     (high : count n x * 1193652440098 < n * 753110839881) :
     8573543875303 ≤ n ∧ 5409303924479 ≤ count n x ∧ 13982847799782 ≤ n + count n x := by
