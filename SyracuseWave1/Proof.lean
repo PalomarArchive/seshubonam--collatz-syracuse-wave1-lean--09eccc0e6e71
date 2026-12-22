@@ -1180,7 +1180,6 @@ theorem tests_imply_VarGrid
               have ht2 := htest2 j hj k hk_lt
               have hqx_eq : 3 ^ k * b j / U = x := hxeq.symm
               have hz_eq : 3 ^ k * b j % U = z := rfl
-              dsimp only at ht2
               rw [hqx_eq, hz_eq, hbr] at ht2
               dsimp only at ht2
               obtain ⟨t, htL, hltD⟩ := ht2 ho (by omega) (by omega)
